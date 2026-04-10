@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartel — With / Without Kartel Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0A1525;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  #info {
+    text-align: center;
+    padding: 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,.3);
+    letter-spacing: .1em;
+  }
+</style>
+</head>
+<body>
+<div id="info">KARTEL — WITH / WITHOUT KARTEL SECTION PREVIEW<br>View the live version at <a href="http://localhost:5177" style="color:#4d8fff">localhost:5177</a> and scroll to this section</div>
+<div id="root"></div>
+<script type="module" src="/src/transform-preview-entry.tsx"></script>
+</body>
+</html>

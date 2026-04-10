@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartel — From This to This</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #0A1525;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.scene {
+  width: 100vw; height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative;
+}
+
+/* ─── PHASE LABELS ─── */
+.phase-label {
+  position: absolute;
+  top: 44px; left: 0; right: 0;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.eyebrow.red { color: #E05555; }
+.eyebrow.blue { color: #4d8fff; }
+
+.headline {
+  font-size: clamp(18px, 2.6vw, 30px);
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+.headline strong { font-weight: 500; }
+.headline .red  { color: #E05555; }
+.headline .blue { color: #4d8fff; }
+
+.sub {
+  font-size: 13px;
+  color: rgba(255,255,255,.35);
+  letter-spacing: .02em;
+}
+
+/* ─── FLASH OVERLAY ─── */
+#flash {
+  position: absolute; inset: 0;
+  background: rgba(30,77,183,.18);
+  opacity: 0; pointer-events: none;
+  z-index: 5;
+  border-radius: 50%;
+  transform: scale(0);
+}
+
+/* ─── OUTPUT BLOCK ─── */
+#output-block {
+  position: absolute;
+  bottom: 52px; left: 0; right: 0;
+  text-align: center;
+  opacity: 0;
+  z-index: 10;
+}
+.out-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: .2em;
+  color: rgba(255,255,255,.25);
+  margin-bottom: 10px;
+}
+
+/* ─── PROGRESS DOTS ─── */
+.progress {
+  position: absolute;
+  bottom: 24px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 8px;
+  z-index: 10;
+}
+.pdot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  transition: background .4s, transform .3s;
+}
+.pdot.active { background: #1E4DB7; transform: scale(1.3); }
+
+/* ─── REPLAY BUTTON ─── */
+.replay-btn {
+  position: absolute;
+  bottom: 16px; right: 40px;
+  padding: 8px 20px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.35);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: .12em;
+  border-radius: 6px; cursor: pointer;
+  opacity: 0;
+  transition: all .3s;
+  z-index: 20;
+}
+.replay-btn.show { opacity: 1; }
+.replay-btn:hover { border-color: #1E4DB7; color: #fff; }
+
+/* ─── STAGE ─── */
+#stage {
+  width: 94vw;
+  max-width: 820px;
+  display: block;
+  margin: 128px auto 0;
+  overflow: visible;
+}
+</style>
+</head>
+<body>
+<div class="scene">
+
+  <div class="phase-label" id="label-chaos">
+    <div class="eyebrow red">From this &nbsp;·&nbsp; Without Kartel</div>
+    <div class="headline">Creative ideas = <strong class="red">cost, time,<br>friction and complexity.</strong></div>
+    <div class="sub">Every new demand fragments your supply chain further</div>
+  </div>
+
+  <div class="phase-label" id="label-kartel">
+    <div class="eyebrow blue">To this &nbsp;·&nbsp; With Kartel</div>
+    <div class="headline">More creative ideas. <strong class="blue">Simplified supply chain.<br>Amplified output.</strong></div>
+    <div class="sub">One system absorbs all complexity — always on, always learning</div>
+  </div>
+
+  <div id="flash"></div>
+
+  <!--
+    SVG viewBox 800 x 500.
+    Center: 400, 262
+    Outer nodes r=190 from center:
+      0 Top       400, 72   — Agency        → CIP Platform
+      1 Top-R     565, 167  — Production    → Orchestration Engine
+      2 Right     590, 262  — 10+ Tools     → Creative Engineers
+      3 Bot-R     565, 357  — Localization  → Agentic Agents
+      4 Bottom    400, 452  — Revisions     → Asset Delivery
+      5 Bot-L     235, 357  — Freelancers   → Data & Training
+      6 Left      210, 262  — Legal         → Brand Intelligence
+      7 Top-L     235, 167  — Media Buying  → Custom Workflows
+  -->
+  <svg id="stage" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- ══ CROSS-CONNECTION LINES (chaos) ══ -->
+    <g id="cross-lines">
+      <line x1="400" y1="72"  x2="565" y2="167" stroke="#B0BAD0" stroke-width="1"   opacity=".55"/>
+      <line x1="400" y1="72"  x2="590" y2="262" stroke="#E05555" stroke-width="1"   opacity=".38"/>
+      <line x1="400" y1="72"  x2="565" y2="357" stroke="#E05555" stroke-width="1"   opacity=".26"/>
+      <line x1="400" y1="72"  x2="400" y2="452" stroke="#B0BAD0" stroke-width="1"   opacity=".34"/>
+      <line x1="400" y1="72"  x2="235" y2="357" stroke="#E05555" stroke-width="1"   opacity=".24"/>
+      <line x1="400" y1="72"  x2="210" y2="262" stroke="#E05555" stroke-width="1"   opacity=".30"/>
+      <line x1="400" y1="72"  x2="235" y2="167" stroke="#B0BAD0" stroke-width="1"   opacity=".50"/>
+      <line x1="565" y1="167" x2="590" y2="262" stroke="#B0BAD0" stroke-width="1"   opacity=".55"/>
+      <line x1="565" y1="167" x2="565" y2="357" stroke="#B0BAD0" stroke-width="1"   opacity=".44"/>
+      <line x1="565" y1="167" x2="400" y2="452" stroke="#E05555" stroke-width="1"   opacity=".26"/>
+      <line x1="565" y1="167" x2="235" y2="357" stroke="#E05555" stroke-width="1"   opacity=".30"/>
+      <line x1="565" y1="167" x2="210" y2="262" stroke="#E05555" stroke-width="1"   opacity=".20"/>
+      <line x1="565" y1="167" x2="235" y2="167" stroke="#E05555" stroke-width="1"   opacity=".40"/>
+      <line x1="590" y1="262" x2="565" y2="357" stroke="#B0BAD0" stroke-width="1"   opacity=".55"/>
+      <line x1="590" y1="262" x2="400" y2="452" stroke="#E05555" stroke-width="1"   opacity=".36"/>
+      <line x1="590" y1="262" x2="235" y2="357" stroke="#E05555" stroke-width="1"   opacity=".26"/>
+      <line x1="590" y1="262" x2="210" y2="262" stroke="#E05555" stroke-width="1.2" opacity=".42"/>
+      <line x1="590" y1="262" x2="235" y2="167" stroke="#E05555" stroke-width="1"   opacity=".22"/>
+      <line x1="565" y1="357" x2="400" y2="452" stroke="#B0BAD0" stroke-width="1"   opacity=".52"/>
+      <line x1="565" y1="357" x2="235" y2="357" stroke="#E05555" stroke-width="1.2" opacity=".46"/>
+      <line x1="565" y1="357" x2="210" y2="262" stroke="#E05555" stroke-width="1"   opacity=".26"/>
+      <line x1="565" y1="357" x2="235" y2="167" stroke="#E05555" stroke-width="1"   opacity=".20"/>
+      <line x1="400" y1="452" x2="235" y2="357" stroke="#B0BAD0" stroke-width="1"   opacity=".50"/>
+      <line x1="400" y1="452" x2="210" y2="262" stroke="#E05555" stroke-width="1"   opacity=".30"/>
+      <line x1="400" y1="452" x2="235" y2="167" stroke="#E05555" stroke-width="1"   opacity=".20"/>
+      <line x1="235" y1="357" x2="210" y2="262" stroke="#B0BAD0" stroke-width="1"   opacity=".55"/>
+      <line x1="235" y1="357" x2="235" y2="167" stroke="#E05555" stroke-width="1"   opacity=".38"/>
+      <line x1="210" y1="262" x2="235" y2="167" stroke="#B0BAD0" stroke-width="1"   opacity=".50"/>
+    </g>
+
+    <!-- ══ SPOKE LINES (kartel) ══ -->
+    <g id="spoke-lines" opacity="0">
+      <line x1="400" y1="118" x2="400" y2="196"  stroke="#1E4DB7" stroke-width="1.6" opacity=".5"/>
+      <line x1="531" y1="191" x2="464" y2="228"  stroke="#1E4DB7" stroke-width="1.6" opacity=".5"/>
+      <line x1="548" y1="258" x2="452" y2="258"  stroke="#1E4DB7" stroke-width="1.6" opacity=".5"/>
+      <line x1="531" y1="333" x2="464" y2="296"  stroke="#1E4DB7" stroke-width="1.6" opacity=".5"/>
+      <line x1="400" y1="406" x2="400" y2="328"  stroke="#1E4DB7" stroke-width="1.6" opacity=".5"/>
+      <line x1="269" y1="333" x2="336" y2="296"  stroke="#1E4DB7" stroke-width="1.6" opacity=".5"/>
+      <line x1="252" y1="258" x2="348" y2="258"  stroke="#1E4DB7" stroke-width="1.6" opacity=".5"/>
+      <line x1="269" y1="191" x2="336" y2="228"  stroke="#1E4DB7" stroke-width="1.6" opacity=".5"/>
+    </g>
+
+    <!-- ══ PAIN PILLS ══ -->
+    <g id="pain-pills">
+      <g><rect x="286" y="176" width="108" height="27" rx="6" fill="#FFF0F0" stroke="#E05555" stroke-width=".8"/>
+         <text x="340" y="190" text-anchor="middle" dominant-baseline="central" font-family="'DM Sans',sans-serif" font-size="11" fill="#C04040">Slow TTM</text></g>
+      <g><rect x="418" y="158" width="108" height="27" rx="6" fill="#FFF0F0" stroke="#E05555" stroke-width=".8"/>
+         <text x="472" y="172" text-anchor="middle" dominant-baseline="central" font-family="'DM Sans',sans-serif" font-size="11" fill="#C04040">High cost</text></g>
+      <g><rect x="272" y="318" width="118" height="27" rx="6" fill="#FFF0F0" stroke="#E05555" stroke-width=".8"/>
+         <text x="331" y="332" text-anchor="middle" dominant-baseline="central" font-family="'DM Sans',sans-serif" font-size="11" fill="#C04040">Missed briefs</text></g>
+      <g><rect x="412" y="318" width="108" height="27" rx="6" fill="#FFF0F0" stroke="#E05555" stroke-width=".8"/>
+         <text x="466" y="332" text-anchor="middle" dominant-baseline="central" font-family="'DM Sans',sans-serif" font-size="11" fill="#C04040">Brand drift</text></g>
+    </g>
+
+    <!-- ══ OUTCOME TAGS (kartel) ══ -->
+    <g id="outcome-tags" opacity="0">
+      <g><rect x="278" y="174" width="104" height="27" rx="6" fill="#E8EFF9" stroke="#1E4DB7" stroke-width=".8"/>
+         <text x="330" y="188" text-anchor="middle" dominant-baseline="central" font-family="'DM Sans',sans-serif" font-size="11" fill="#1E4DB7">Fast TTM</text></g>
+      <g><rect x="416" y="156" width="116" height="27" rx="6" fill="#E8EFF9" stroke="#1E4DB7" stroke-width=".8"/>
+         <text x="474" y="170" text-anchor="middle" dominant-baseline="central" font-family="'DM Sans',sans-serif" font-size="11" fill="#1E4DB7">Brand-native</text></g>
+      <g><rect x="278" y="316" width="104" height="27" rx="6" fill="#E8EFF9" stroke="#1E4DB7" stroke-width=".8"/>
+         <text x="330" y="330" text-anchor="middle" dominant-baseline="central" font-family="'DM Sans',sans-serif" font-size="11" fill="#1E4DB7">Cost control</text></g>
+      <g><rect x="414" y="316" width="116" height="27" rx="6" fill="#E8EFF9" stroke="#1E4DB7" stroke-width=".8"/>
+         <text x="472" y="330" text-anchor="middle" dominant-baseline="central" font-family="'DM Sans',sans-serif" font-size="11" fill="#1E4DB7">Scales cleanly</text></g>
+    </g>
+
+    <!-- ══ OUTER NODES ══ -->
+    <!-- 0 Top: Agency → CIP Platform -->
+    <g id="n0">
+      <circle id="n0c" cx="400" cy="72"  r="42" fill="#FAFBFD" stroke="#D6DCE8" stroke-width="1.2"/>
+      <text id="n0ta" x="400" y="64"  text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="#8A96B0">Creative</text>
+      <text id="n0tb" x="400" y="79"  text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0F1D3A">Agency</text>
+      <text id="n0ka" x="400" y="64"  text-anchor="middle" font-family="'DM Mono','Courier New',monospace" font-size="8.5" fill="#1E4DB7" letter-spacing=".5" opacity="0">CIP</text>
+      <text id="n0kb" x="400" y="79"  text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0F1D3A" opacity="0">Platform</text>
+    </g>
+    <!-- 1 Top-R: Production → Orchestration Engine -->
+    <g id="n1">
+      <circle id="n1c" cx="565" cy="167" r="42" fill="#FAFBFD" stroke="#D6DCE8" stroke-width="1.2"/>
+      <text id="n1ta" x="565" y="159" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="#8A96B0">Production</text>
+      <text id="n1tb" x="565" y="174" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0F1D3A">House</text>
+      <text id="n1ka" x="565" y="159" text-anchor="middle" font-family="'DM Mono','Courier New',monospace" font-size="8.5" fill="#1E4DB7" letter-spacing=".5" opacity="0">Orchestration</text>
+      <text id="n1kb" x="565" y="174" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0F1D3A" opacity="0">Engine</text>
+    </g>
+    <!-- 2 Right: 10+ Tools → Creative Engineers -->
+    <g id="n2">
+      <circle id="n2c" cx="590" cy="262" r="42" fill="#FFF5F5" stroke="#E05555" stroke-width="1.2"/>
+      <text id="n2ta" x="590" y="254" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="#C04040">10+ separate</text>
+      <text id="n2tb" x="590" y="269" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#C04040">Tools</text>
+      <text id="n2ka" x="590" y="254" text-anchor="middle" font-family="'DM Mono','Courier New',monospace" font-size="8.5" fill="#1E4DB7" letter-spacing=".5" opacity="0">Creative</text>
+      <text id="n2kb" x="590" y="269" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0F1D3A" opacity="0">Engineers</text>
+    </g>
+    <!-- 3 Bot-R: Localization → Agentic Agents -->
+    <g id="n3">
+      <circle id="n3c" cx="565" cy="357" r="42" fill="#FFF5F5" stroke="#E05555" stroke-width="1.2"/>
+      <text id="n3ta" x="565" y="349" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="#C04040">Localization</text>
+      <text id="n3tb" x="565" y="364" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#C04040">Vendors</text>
+      <text id="n3ka" x="565" y="349" text-anchor="middle" font-family="'DM Mono','Courier New',monospace" font-size="8.5" fill="#1E4DB7" letter-spacing=".5" opacity="0">Agentic</text>
+      <text id="n3kb" x="565" y="364" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0F1D3A" opacity="0">Agents</text>
+    </g>
+    <!-- 4 Bottom: Revisions → Asset Delivery -->
+    <g id="n4">
+      <circle id="n4c" cx="400" cy="452" r="42" fill="#FFF5F5" stroke="#E05555" stroke-width="1.2"/>
+      <text id="n4ta" x="400" y="444" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="#C04040">Revisions &amp;</text>
+      <text id="n4tb" x="400" y="459" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#C04040">Rework</text>
+      <text id="n4ka" x="400" y="444" text-anchor="middle" font-family="'DM Mono','Courier New',monospace" font-size="8.5" fill="#1E4DB7" letter-spacing=".5" opacity="0">Asset</text>
+      <text id="n4kb" x="400" y="459" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0F1D3A" opacity="0">Delivery</text>
+    </g>
+    <!-- 5 Bot-L: Freelancers → Data & Training -->
+    <g id="n5">
+      <circle id="n5c" cx="235" cy="357" r="42" fill="#FAFBFD" stroke="#D6DCE8" stroke-width="1.2"/>
+      <text id="n5ta" x="235" y="349" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="#8A96B0">Creative</text>
+      <text id="n5tb" x="235" y="364" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0F1D3A">Freelancers</text>
+      <text id="n5ka" x="235" y="349" text-anchor="middle" font-family="'DM Mono','Courier New',monospace" font-size="8.5" fill="#1E4DB7" letter-spacing=".5" opacity="0">Data &amp;</text>
+      <text id="n5kb" x="235" y="364" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0F1D3A" opacity="0">Training</text>
+    </g>
+    <!-- 6 Left: Legal → Brand Intelligence -->
+    <g id="n6">
+      <circle id="n6c" cx="210" cy="262" r="42" fill="#FFF5F5" stroke="#E05555" stroke-width="1.2"/>
+      <text id="n6ta" x="210" y="254" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="#C04040">Legal /</text>
+      <text id="n6tb" x="210" y="269" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#C04040">Approvals</text>
+      <text id="n6ka" x="210" y="254" text-anchor="middle" font-family="'DM Mono','Courier New',monospace" font-size="8.5" fill="#1E4DB7" letter-spacing=".5" opacity="0">Brand</text>
+      <text id="n6kb" x="210" y="269" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0F1D3A" opacity="0">Intelligence</text>
+    </g>
+    <!-- 7 Top-L: Media Buying → Custom Workflows -->
+    <g id="n7">
+      <circle id="n7c" cx="235" cy="167" r="42" fill="#FAFBFD" stroke="#D6DCE8" stroke-width="1.2"/>
+      <text id="n7ta" x="235" y="159" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="#8A96B0">Media</text>
+      <text id="n7tb" x="235" y="174" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0F1D3A">Buying</text>
+      <text id="n7ka" x="235" y="159" text-anchor="middle" font-family="'DM Mono','Courier New',monospace" font-size="8.5" fill="#1E4DB7" letter-spacing=".5" opacity="0">Custom</text>
+      <text id="n7kb" x="235" y="174" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0F1D3A" opacity="0">Workflows</text>
+    </g>
+
+    <!-- ══ CENTER NODE ══ -->
+    <!-- Pulse ring (transition effect) -->
+    <circle id="pulse-ring" cx="400" cy="262" r="70" fill="none" stroke="#1E4DB7" stroke-width="2" opacity="0"/>
+    <!-- Main circle -->
+    <circle id="cnc" cx="400" cy="262" r="68" fill="#FEF4F4" stroke="#E05555" stroke-width="2.5"/>
+    <circle id="cnc2" cx="400" cy="262" r="56" fill="none" stroke="#E05555" stroke-width=".7" opacity=".4"/>
+    <!-- Chaos text -->
+    <text id="ct1" x="400" y="250" text-anchor="middle" font-family="'DM Mono','Courier New',monospace" font-size="11" fill="#8A96B0" letter-spacing="1">YOUR</text>
+    <text id="ct2" x="400" y="265" text-anchor="middle" font-family="'DM Mono','Courier New',monospace" font-size="11" fill="#8A96B0" letter-spacing="1">BRAND</text>
+    <text id="ct3" x="400" y="280" text-anchor="middle" font-family="'DM Mono','Courier New',monospace" font-size="11" fill="#8A96B0" letter-spacing="1">IDEA</text>
+    <!-- Kartel text -->
+    <text id="ck1" x="400" y="251" text-anchor="middle" font-family="'DM Mono','Courier New',monospace" font-size="15" font-weight="500" fill="#0F1D3A" letter-spacing="2" opacity="0">KARTEL</text>
+    <text id="ck2" x="400" y="268" text-anchor="middle" font-family="'DM Mono','Courier New',monospace" font-size="10" fill="#1E4DB7" letter-spacing="2" opacity="0">CREATIVE</text>
+    <text id="ck3" x="400" y="283" text-anchor="middle" font-family="'DM Mono','Courier New',monospace" font-size="10" fill="#1E4DB7" letter-spacing="2" opacity="0">ENGINE</text>
+  </svg>
+
+  <!-- Output dot grid -->
+  <div id="output-block">
+    <div class="out-label">OUTPUT &nbsp;·&nbsp; AMPLIFIED</div>
+    <svg viewBox="0 0 600 52" width="480" style="display:block;margin:0 auto">
+      <circle class="od" cx="42"  cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="78"  cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="114" cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="150" cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="186" cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="222" cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="258" cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="294" cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="330" cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="366" cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="402" cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="438" cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="474" cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="510" cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="546" cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+      <circle class="od" cx="582" cy="26" r="9" fill="#1E4DB7" opacity="0"/>
+    </svg>
+    <div style="margin-top:6px;font-family:'DM Mono',monospace;font-size:9px;color:rgba(255,255,255,.25);letter-spacing:.18em;text-align:center">
+      50+ VARIANTS &nbsp;·&nbsp; EVERY FORMAT &nbsp;·&nbsp; EVERY MARKET &nbsp;·&nbsp; ALWAYS ON
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress">
+    <div class="pdot" id="pd0"></div>
+    <div class="pdot" id="pd1"></div>
+    <div class="pdot" id="pd2"></div>
+    <div class="pdot" id="pd3"></div>
+  </div>
+
+  <button class="replay-btn" id="replayBtn" onclick="play()">&#8635; REPLAY</button>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const trans = (el, t) => { if(el) el.style.transition = t; };
+const opac  = (el, v, ms=400, delay=0) => {
+  if (!el) return;
+  el.style.transition = `opacity ${ms}ms ease ${delay}ms`;
+  el.style.opacity = v;
+};
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+const RED_NODES  = [2,3,4,6];
+const GRAY_NODES = [0,1,5,7];
+
+function setProg(step) {
+  [0,1,2,3].forEach(i => {
+    const d = $('pd'+i);
+    if (d) d.className = 'pdot' + (i <= step ? ' active' : '');
+  });
+}
+
+function hardReset() {
+  // Labels
+  $('label-chaos').style.cssText  = 'opacity:0;transition:none';
+  $('label-kartel').style.cssText = 'opacity:0;transition:none';
+
+  // Cross lines / spokes
+  $('cross-lines').style.cssText  = 'opacity:1;transition:none';
+  $('spoke-lines').style.cssText  = 'opacity:0;transition:none';
+
+  // Pain pills / outcome tags
+  $('pain-pills').style.cssText   = 'opacity:1;transition:none';
+  $('outcome-tags').style.cssText = 'opacity:0;transition:none';
+
+  // Output
+  $('output-block').style.cssText = 'opacity:0;transition:none;position:absolute;bottom:52px;left:0;right:0;text-align:center;z-index:10;';
+  document.querySelectorAll('.od').forEach(d => {
+    d.style.cssText = 'opacity:0;transition:none';
+  });
+
+  // Center node — chaos state
+  const cnc = $('cnc'); cnc.style.cssText  = 'transition:none';
+  cnc.setAttribute('fill','#FEF4F4'); cnc.setAttribute('stroke','#E05555');
+  const cnc2 = $('cnc2'); cnc2.style.cssText = 'transition:none';
+  cnc2.setAttribute('stroke','#E05555');
+  ['ct1','ct2','ct3'].forEach(id => {
+    const el=$(id); el.style.cssText='transition:none'; el.style.opacity='1';
+  });
+  ['ck1','ck2','ck3'].forEach(id => {
+    const el=$(id); el.style.cssText='transition:none'; el.style.opacity='0';
+  });
+  $('pulse-ring').style.cssText = 'transition:none'; $('pulse-ring').style.opacity='0';
+  $('pulse-ring').setAttribute('r','70');
+
+  // Outer nodes — chaos state
+  [0,1,2,3,4,5,6,7].forEach(i => {
+    const c = $('n'+i+'c'); c.style.cssText='transition:none';
+    if (RED_NODES.includes(i)) {
+      c.setAttribute('fill','#FFF5F5'); c.setAttribute('stroke','#E05555');
+    } else {
+      c.setAttribute('fill','#FAFBFD'); c.setAttribute('stroke','#D6DCE8');
+    }
+    const ta=$('n'+i+'ta'), tb=$('n'+i+'tb');
+    const ka=$('n'+i+'ka'), kb=$('n'+i+'kb');
+    if (ta) { ta.style.cssText='transition:none'; ta.style.opacity='1'; }
+    if (tb) { tb.style.cssText='transition:none'; tb.style.opacity='1'; }
+    if (ka) { ka.style.cssText='transition:none'; ka.style.opacity='0'; }
+    if (kb) { kb.style.cssText='transition:none'; kb.style.opacity='0'; }
+  });
+
+  setProg(-1);
+  $('replayBtn').className = 'replay-btn';
+}
+
+async function play() {
+  hardReset();
+  await wait(80);
+
+  // ── PHASE 1: Show chaos ──────────────────────────
+  setProg(0);
+  opac($('label-chaos'), 1, 600);
+  await wait(3200);
+
+  // ── TRANSITION ───────────────────────────────────
+  setProg(1);
+  opac($('label-chaos'), 0, 500);
+  await wait(100);
+
+  // Pain pills dissolve
+  opac($('pain-pills'), 0, 380);
+
+  await wait(200);
+
+  // Cross-lines fade out
+  $('cross-lines').style.transition = 'opacity 750ms ease';
+  $('cross-lines').style.opacity = '0';
+
+  await wait(350);
+
+  // Pulse ring expands from center
+  const pr = $('pulse-ring');
+  pr.style.transition = 'none'; pr.style.opacity = '0.7';
+  pr.setAttribute('r','70');
+  await wait(20);
+  pr.style.transition = 'r 600ms ease-out, opacity 600ms ease-out';
+  pr.setAttribute('r','160');
+  pr.style.opacity = '0';
+
+  // Center node color morphs
+  const cnc  = $('cnc');
+  const cnc2 = $('cnc2');
+  cnc.style.transition  = 'fill 700ms ease, stroke 700ms ease';
+  cnc2.style.transition = 'stroke 700ms ease';
+  cnc.setAttribute('fill','#E8EFF9');
+  cnc.setAttribute('stroke','#1E4DB7');
+  cnc2.setAttribute('stroke','#1E4DB7');
+
+  // Chaos text on center fades out
+  ['ct1','ct2','ct3'].forEach(id => opac($(id), 0, 300));
+
+  await wait(350);
+
+  // Kartel center text fades in
+  ['ck1','ck2','ck3'].forEach((id,i) => opac($(id), 1, 400, i*80));
+
+  // Outer nodes swap: red/gray → all blue, label swap staggered
+  [0,1,2,3,4,5,6,7].forEach((i, idx) => {
+    setTimeout(() => {
+      const c = $('n'+i+'c');
+      c.style.transition = 'fill 500ms ease, stroke 500ms ease';
+      c.setAttribute('fill','#FAFBFD');
+      c.setAttribute('stroke','#1E4DB7');
+      opac($('n'+i+'ta'), 0, 220);
+      opac($('n'+i+'tb'), 0, 220);
+      setTimeout(() => {
+        opac($('n'+i+'ka'), 1, 350);
+        opac($('n'+i+'kb'), 1, 350);
+      }, 230);
+    }, idx * 55);
+  });
+
+  await wait(600);
+
+  // Spokes draw in
+  $('spoke-lines').style.transition = 'opacity 550ms ease';
+  $('spoke-lines').style.opacity    = '1';
+
+  await wait(450);
+
+  // ── PHASE 2: Kartel state ────────────────────────
+  setProg(2);
+  opac($('label-kartel'), 1, 600);
+
+  await wait(300);
+  opac($('outcome-tags'), 1, 450);
+
+  await wait(400);
+
+  // Output block fades in
+  $('output-block').style.transition = 'opacity 500ms ease';
+  $('output-block').style.opacity    = '1';
+
+  // Output dots multiply left to right
+  document.querySelectorAll('.od').forEach((d, i) => {
+    setTimeout(() => {
+      d.style.transition = 'opacity 300ms ease';
+      d.style.opacity    = i < 12 ? '1' : i < 15 ? '0.55' : '0.25';
+    }, i * 60);
+  });
+
+  await wait(2500);
+
+  setProg(3);
+  $('replayBtn').className = 'replay-btn show';
+}
+
+window.addEventListener('load', () => setTimeout(play, 400));
+</script>
+</body>
+</html>

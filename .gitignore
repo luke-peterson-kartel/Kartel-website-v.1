@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Large video files — store locally or use LFS
+*.mov
+*.mp4
+public/videos/

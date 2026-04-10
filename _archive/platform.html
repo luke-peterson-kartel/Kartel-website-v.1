@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartel — The Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:      #0A1525;
+  --navy-mid:  #0F1D3A;
+  --blue:      #1E4DB7;
+  --blue-pale: #E8EFF9;
+  --dim:       #8A96B0;
+  --muted:     #C2C9D8;
+  --border:    #1E2D4A;
+  --white:     #FFFFFF;
+  --offwhite:  #F5F6FA;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 52px; height: 64px;
+  background: rgba(10,21,37,.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.nav-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 15px; font-weight: 500;
+  color: #fff; letter-spacing: .06em; text-decoration: none;
+}
+.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+.nav-links a {
+  font-size: 13px; color: rgba(255,255,255,.45);
+  text-decoration: none; transition: color .15s;
+}
+.nav-links a:hover { color: #fff; }
+.nav-cta {
+  font-size: 13px; font-weight: 500;
+  color: var(--white) !important;
+  background: var(--blue);
+  padding: 8px 20px; border-radius: 8px;
+  text-decoration: none; transition: opacity .15s;
+}
+.nav-cta:hover { opacity: .85; }
+
+/* ── HERO ── */
+.platform-hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 52px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.platform-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(30,77,183,.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: .2em;
+  text-transform: uppercase; color: #4d8fff;
+  margin-bottom: 24px;
+  opacity: 0; animation: fadeUp .5s ease .1s forwards;
+}
+.hero-headline {
+  font-size: clamp(44px, 7vw, 86px);
+  font-weight: 300;
+  letter-spacing: -.04em; line-height: 1.05;
+  color: #fff; margin-bottom: 0;
+  opacity: 0; animation: fadeUp .6s ease .2s forwards;
+}
+.hero-headline .line { display: block; }
+.hero-headline .dim { color: rgba(255,255,255,.28); }
+.hero-divider {
+  width: 1px; height: 48px;
+  background: rgba(255,255,255,.12);
+  margin: 36px auto;
+  opacity: 0; animation: fadeUp .4s ease .4s forwards;
+}
+.hero-body {
+  font-size: clamp(15px, 1.6vw, 18px);
+  font-weight: 300; line-height: 1.7;
+  color: rgba(255,255,255,.45);
+  max-width: 520px; margin: 0 auto;
+  opacity: 0; animation: fadeUp .5s ease .5s forwards;
+}
+
+/* ── LAYER SECTIONS ── */
+.layer-section {
+  padding: 120px 52px;
+  position: relative;
+  overflow: hidden;
+}
+.layer-section:nth-child(odd) { background: var(--navy); }
+.layer-section:nth-child(even) { background: #080F1C; }
+
+.layer-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+
+.layer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.layer-inner.flip { direction: rtl; }
+.layer-inner.flip > * { direction: ltr; }
+
+/* ── Copy side ── */
+.layer-copy { display: flex; flex-direction: column; gap: 0; }
+
+.layer-eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.eyebrow-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: .12em;
+  color: rgba(255,255,255,.25);
+  padding: 3px 8px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 4px;
+}
+.eyebrow-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: .12em;
+  color: #4d8fff;
+  text-transform: uppercase;
+}
+
+.layer-name {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 300; letter-spacing: -.025em; line-height: 1.1;
+  color: #fff; margin-bottom: 8px;
+}
+.layer-name strong { font-weight: 500; }
+
+.layer-platform-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: .1em;
+  color: rgba(255,255,255,.25);
+  margin-bottom: 28px;
+}
+
+.layer-tagline {
+  font-size: 17px; font-weight: 500;
+  color: rgba(255,255,255,.75);
+  line-height: 1.4; margin-bottom: 16px;
+  letter-spacing: -.01em;
+}
+
+.layer-body {
+  font-size: 14px; line-height: 1.8;
+  color: rgba(255,255,255,.4);
+  margin-bottom: 32px;
+}
+
+.layer-features {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-bottom: 36px;
+}
+.feature-row {
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.feature-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #1E4DB7; margin-top: 7px; flex-shrink: 0;
+}
+.feature-text {
+  font-size: 13px; color: rgba(255,255,255,.5); line-height: 1.5;
+}
+.feature-text strong { color: rgba(255,255,255,.8); font-weight: 500; }
+
+/* ── Device side ── */
+.layer-device { position: relative; }
+
+/* iMac frame */
+.imac-wrap {
+  position: relative;
+  width: 100%;
+}
+.imac-screen {
+  width: 100%;
+  background: #1A1A2E;
+  border-radius: 12px 12px 0 0;
+  border: 6px solid #2A2A3E;
+  border-bottom: none;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.06),
+    0 40px 80px rgba(0,0,0,.6),
+    0 0 120px rgba(30,77,183,.12);
+  aspect-ratio: 16/10;
+  position: relative;
+}
+.imac-screen-inner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+/* Camera dot */
+.imac-screen::before {
+  content: '';
+  position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #3A3A4E; z-index: 10;
+}
+.imac-stand-neck {
+  width: 12%; height: 0; margin: 0 auto;
+  border-left: 48px solid transparent;
+  border-right: 48px solid transparent;
+  border-top: 28px solid #2A2A3E;
+}
+.imac-stand-base {
+  width: 44%; height: 10px; margin: 0 auto;
+  background: #222230; border-radius: 0 0 8px 8px;
+}
+
+/* Placeholder inside screen */
+.screen-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px;
+  background: #111827;
+}
+.placeholder-icon {
+  width: 48px; height: 48px; opacity: .2;
+}
+.placeholder-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: .14em;
+  color: rgba(255,255,255,.2);
+  text-align: center; line-height: 1.6;
+}
+
+/* Actual screenshot (hidden until provided) */
+.screen-image {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: top left;
+  display: block;
+}
+
+/* Floating badge on device */
+.device-badge {
+  position: absolute;
+  bottom: 60px; right: -16px;
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.4);
+}
+.badge-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #22C55E; flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(34,197,94,.5);
+}
+.badge-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: .06em;
+  color: rgba(255,255,255,.55);
+  white-space: nowrap;
+}
+
+/* Glow behind device */
+.device-glow {
+  position: absolute;
+  width: 60%; height: 40%;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  top: 20%; left: 20%;
+}
+.glow-blue  { background: rgba(30,77,183,.25); }
+.glow-indigo { background: rgba(99,77,220,.15); }
+
+/* ── BOTTOM STRIP ── */
+.bottom-strip {
+  background: var(--blue);
+  padding: 72px 52px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.bottom-strip::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 28px 28px; pointer-events: none;
+}
+.strip-headline {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 300; letter-spacing: -.025em; line-height: 1.2;
+  color: #fff; margin-bottom: 10px; position: relative;
+}
+.strip-headline strong { font-weight: 500; }
+.strip-sub {
+  font-size: 14px; color: rgba(255,255,255,.55);
+  margin-bottom: 32px; position: relative;
+}
+.strip-actions { display: flex; gap: 14px; justify-content: center; position: relative; }
+.btn-white {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff; color: var(--navy-mid);
+  font-size: 14px; font-weight: 500;
+  padding: 14px 28px; border-radius: 10px;
+  text-decoration: none; transition: opacity .2s;
+}
+.btn-white:hover { opacity: .9; }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: rgba(255,255,255,.6);
+  font-size: 14px; font-weight: 400;
+  padding: 14px 24px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.25);
+  text-decoration: none; transition: border-color .2s, color .2s;
+}
+.btn-outline:hover { border-color: rgba(255,255,255,.6); color: #fff; }
+
+/* ── DUAL DEVICE (CIP) ── */
+.dual-device-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+}
+.dual-device-wrap .imac-wrap {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+.iphone-wrap {
+  width: 130px;
+  flex-shrink: 0;
+  margin-left: -24px;
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 2;
+}
+.iphone-frame {
+  width: 100%;
+  background: #1C1C2E;
+  border-radius: 24px;
+  border: 3px solid #2A2A3E;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.08),
+    0 20px 50px rgba(0,0,0,.55),
+    0 0 40px rgba(30,77,183,.08);
+  aspect-ratio: 9/19.5;
+  position: relative;
+}
+/* notch */
+.iphone-frame::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 40%; height: 18px;
+  background: #1C1C2E;
+  border-radius: 0 0 12px 12px;
+  z-index: 5;
+}
+.iphone-frame img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.iphone-home-bar {
+  width: 35%; height: 3px;
+  background: rgba(255,255,255,.15);
+  border-radius: 2px;
+  margin: 6px auto 0;
+}
+
+/* ── FEATURE STRIP ── */
+.feature-strip-wrap {
+  max-width: 1200px;
+  margin: 72px auto 0;
+  padding: 0 0 8px;
+  position: relative;
+}
+.feature-strip-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.feature-strip-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(255,255,255,.3);
+}
+.feature-strip-hint {
+  font-size: 12px; color: rgba(255,255,255,.2);
+}
+.feature-strip {
+  display: flex; gap: 12px;
+  overflow-x: auto; padding-bottom: 8px;
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.1) transparent;
+}
+.feature-strip::-webkit-scrollbar { height: 3px; }
+.feature-strip::-webkit-scrollbar-track { background: transparent; }
+.feature-strip::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 2px; }
+
+.fcard {
+  flex-shrink: 0; width: 200px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.08);
+  overflow: hidden; cursor: pointer;
+  transition: border-color .2s, transform .2s;
+  background: rgba(255,255,255,.03);
+}
+.fcard:hover {
+  border-color: rgba(30,77,183,.6);
+  transform: translateY(-2px);
+}
+.fcard.active { border-color: #1E4DB7; }
+
+.fcard-thumb {
+  width: 100%; height: 112px; overflow: hidden;
+}
+.fcard-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: top left;
+  display: block;
+  transition: transform .3s;
+}
+.fcard:hover .fcard-thumb img { transform: scale(1.03); }
+
+.fcard-info { padding: 12px 14px 14px; }
+.fcard-title {
+  font-size: 12px; font-weight: 500;
+  color: rgba(255,255,255,.75); margin-bottom: 3px;
+}
+.fcard-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: .06em;
+  color: rgba(255,255,255,.28);
+}
+
+/* ── MODAL ── */
+.fmodal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(5,10,20,.88);
+  backdrop-filter: blur(12px);
+  display: none; align-items: center; justify-content: center;
+  padding: 40px 24px;
+}
+.fmodal-overlay.open { display: flex; }
+
+.fmodal {
+  background: #0D1829;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 16px;
+  width: 100%; max-width: 1040px;
+  position: relative;
+  overflow: hidden;
+  max-height: 90vh;
+}
+.fmodal-close {
+  position: absolute; top: 16px; right: 16px; z-index: 10;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  color: rgba(255,255,255,.5); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s;
+}
+.fmodal-close:hover { background: rgba(255,255,255,.14); color: #fff; }
+
+.fmodal-inner {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+}
+
+/* Screen side */
+.fmodal-screen {
+  background: #080F1C;
+  padding: 40px 32px 32px;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 420px;
+}
+.fmodal-imac { width: 100%; }
+.fmodal-imac-screen {
+  width: 100%; aspect-ratio: 16/10;
+  background: #1A1A2E;
+  border: 4px solid #222234;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 80px rgba(30,77,183,.1);
+}
+.fmodal-neck {
+  width: 10%; height: 0; margin: 0 auto;
+  border-left: 32px solid transparent;
+  border-right: 32px solid transparent;
+  border-top: 18px solid #222234;
+}
+.fmodal-base {
+  width: 38%; height: 7px; margin: 0 auto;
+  background: #1C1C2E; border-radius: 0 0 6px 6px;
+}
+
+/* Copy side */
+.fmodal-copy {
+  padding: 40px 36px 40px;
+  display: flex; flex-direction: column; justify-content: center;
+  border-left: 1px solid rgba(255,255,255,.06);
+  overflow-y: auto;
+}
+.fmodal-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: .14em;
+  color: #4d8fff; margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.fmodal-title {
+  font-size: 22px; font-weight: 500;
+  color: #fff; letter-spacing: -.02em; line-height: 1.2;
+  margin-bottom: 16px;
+}
+.fmodal-desc {
+  font-size: 13px; line-height: 1.75;
+  color: rgba(255,255,255,.45);
+  margin-bottom: 24px;
+}
+.fmodal-tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.fmodal-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: .06em;
+  padding: 4px 10px; border-radius: 4px;
+  background: rgba(30,77,183,.2);
+  border: 1px solid rgba(30,77,183,.35);
+  color: #4d8fff;
+}
+
+@media (max-width: 760px) {
+  .fmodal-inner { grid-template-columns: 1fr; }
+  .fmodal-screen { padding: 24px; }
+  .fmodal-copy { padding: 24px; border-left: none; border-top: 1px solid rgba(255,255,255,.06); }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  nav { padding: 0 24px; }
+  .nav-links li:not(:last-child) { display: none; }
+  .platform-hero { padding: 100px 24px 60px; }
+  .layer-section { padding: 72px 24px; }
+  .layer-inner { grid-template-columns: 1fr; gap: 48px; }
+  .layer-inner.flip { direction: ltr; }
+  .device-badge { display: none; }
+  .bottom-strip { padding: 48px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">KARTEL</a>
+  <ul class="nav-links">
+    <li><a href="index.html#how">How it works</a></li>
+    <li><a href="#cip">CIP</a></li>
+    <li><a href="#ipo">IPO</a></li>
+    <li><a href="#gp">GP</a></li>
+    <li><a href="#contact" class="nav-cta">Get started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="platform-hero">
+  <div class="hero-eyebrow">The Kartel Platform</div>
+  <h1 class="hero-headline">
+    <span class="line">One platform.</span>
+    <span class="line">One system.</span>
+    <span class="line dim">Always learning.</span>
+    <span class="line dim">Always on.</span>
+  </h1>
+  <div class="hero-divider"></div>
+  <p class="hero-body">Every brief, asset, and approval feeds a system that knows your brand better over time. Three connected layers. One seamless supply chain.</p>
+</section>
+
+<!-- ══════════════════════════════════
+     LAYER 1 — CIP
+     ══════════════════════════════════ -->
+<section class="layer-section" id="cip">
+  <div class="layer-inner">
+
+    <div class="layer-copy">
+      <div class="layer-eyebrow">
+        <span class="eyebrow-num">Layer 01</span>
+        <span class="eyebrow-tag">Client Layer</span>
+      </div>
+      <h2 class="layer-name">Creative Intelligence<br><strong>Platform</strong></h2>
+      <div class="layer-platform-label">CIP — Your portal into the supply chain</div>
+      <p class="layer-tagline">Your brand command center. Simple on the surface. Powerful underneath.</p>
+      <p class="layer-body">A clean, intuitive interface built for brands and their agencies. Submit a brief in minutes. Track every deliverable in real time. Review, comment, request changes, and approve final assets — all in one place, with no production complexity leaking through.</p>
+      <div class="layer-features">
+        <div class="feature-row">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Global campaign dashboard</strong> — see every project, deliverable, and asset across all brands and divisions at a glance. Delivery calendar keeps every milestone visible.</div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Project & task tracking</strong> — full creative type, platform, status, V1 review date, and final delivery date for every deliverable in one table.</div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Built-in client chat</strong> — message directly on the project, comment on specific deliverables, and get responses without leaving the platform.</div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Works on any device</strong> — full desktop and mobile experience so brands can review and approve assets from anywhere.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dual device: iMac + iPhone -->
+    <div class="layer-device">
+      <div class="device-glow glow-blue" style="background:rgba(30,77,183,.18);"></div>
+      <div class="dual-device-wrap">
+        <div class="imac-wrap">
+          <div class="imac-screen">
+            <div class="imac-screen-inner">
+              <img class="screen-image" src="images/cip_dashboard.png" alt="CIP Dashboard">
+            </div>
+          </div>
+          <div class="imac-stand-neck"></div>
+          <div class="imac-stand-base"></div>
+        </div>
+        <div class="iphone-wrap">
+          <div class="iphone-frame">
+            <img src="images/cip_project.png" alt="CIP on mobile">
+          </div>
+          <div class="iphone-home-bar"></div>
+        </div>
+      </div>
+      <div class="device-badge" style="bottom:80px;">
+        <div class="badge-dot"></div>
+        <div class="badge-text">Live — Newell Rubbermaid · 2 projects active</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── CIP FEATURE STRIP ── -->
+  <div class="feature-strip-wrap">
+    <div class="feature-strip-header">
+      <span class="feature-strip-label">Explore the platform</span>
+      <span class="feature-strip-hint">Click any feature to expand</span>
+    </div>
+
+    <div class="feature-strip">
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/cip_dashboard.png"
+           data-title="Brand dashboard"
+           data-desc="The client's home base. A live overview of every project, open deliverable request, and asset received — with the delivery calendar showing every milestone across the month. Newell Rubbermaid, MGM Resorts, or any brand sees their entire Kartel activity in one clean view the moment they log in.">
+        <div class="fcard-thumb"><img src="images/cip_dashboard.png" alt="Dashboard"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Brand dashboard</div>
+          <div class="fcard-sub">Projects · Deliverables · Calendar</div>
+        </div>
+      </div>
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/cip_project.png"
+           data-title="Project view & client chat"
+           data-desc="Every campaign has a dedicated project view: all deliverables with creative type, platform, status, requested dates, V1 review, and final delivery in one table. The live chat panel on the right lets clients and production communicate directly on the project — no email, no external threads. Comments and updates stay attached to the work.">
+        <div class="fcard-thumb"><img src="images/cip_project.png" alt="Project view"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Project view & chat</div>
+          <div class="fcard-sub">Tasks · Delivery calendar · Live chat</div>
+        </div>
+      </div>
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/cip_deliverables.png"
+           data-title="Deliverable requests tracker"
+           data-desc="A cross-project view of every deliverable request — name, project, priority, status, platform, asset type, and creation date in one table. Clients can track the status of every request across all their projects at once, without drilling into individual campaigns. Filter and sort to find exactly what you're looking for instantly.">
+        <div class="fcard-thumb"><img src="images/cip_deliverables.png" alt="Deliverables tracker"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Deliverables tracker</div>
+          <div class="fcard-sub">Cross-project · Status · Platform · Type</div>
+        </div>
+      </div>
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/cip_brief.png"
+           data-title="Brief & asset specs submission"
+           data-desc="Each deliverable request includes a full brief editor with rich text formatting, asset specs (asset type, platform, count, dimensions, duration), a timeline with key dates, and a direct chat channel. Clients submit exactly what they need — format, size, platform — and production has everything required to execute without back-and-forth. The brief, specs, and conversation are always attached to the deliverable.">
+        <div class="fcard-thumb"><img src="images/cip_brief.png" alt="Brief submission"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Brief & specs</div>
+          <div class="fcard-sub">Brief · Asset specs · Timeline · Chat</div>
+        </div>
+      </div>
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/cip_review.png"
+           data-title="Asset review & approval"
+           data-desc="Delivered assets are organized into review states: Pending Review, Needs Changes, and Approved. Clients see every file with its review status and file size, and can navigate between deliverables with the arrow controls. The upload button lets clients add reference files directly. Production and client both see the same asset state in real time — no confusion about which version is current.">
+        <div class="fcard-thumb"><img src="images/cip_review.png" alt="Asset review"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Asset review</div>
+          <div class="fcard-sub">Pending · Needs changes · Approved</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════
+     LAYER 2 — IPO
+     ══════════════════════════════════ -->
+<section class="layer-section" id="ipo">
+  <div class="layer-inner flip">
+
+    <div class="layer-copy">
+      <div class="layer-eyebrow">
+        <span class="eyebrow-num">Layer 02</span>
+        <span class="eyebrow-tag">Orchestration Layer</span>
+      </div>
+      <h2 class="layer-name">Internal Production<br><strong>Orchestrator</strong></h2>
+      <div class="layer-platform-label">IPO — The creative engine</div>
+      <p class="layer-tagline">Where your supply chain gets simplified. Where your production logic lives.</p>
+      <p class="layer-body">The IPO is the operational spine of Kartel — invisible to clients, indispensable to production. Every brief that enters the CIP is automatically broken into tasks, assembled into the right team, tracked through production, and delivered on schedule. Budget oversight, team coordination, and delivery management all run here.</p>
+      <div class="layer-features">
+        <div class="feature-row">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Client & campaign management</strong> — full hierarchy from client to project to individual deliverable, with real-time status, scope, and timeline at every level.</div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Task sequencing & assignment</strong> — production steps broken down, prioritized, and tracked from brief to final delivery with assignee visibility and due dates.</div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Cost & credit analytics</strong> — real-time visibility into spend by user, model, and application across the entire production operation.</div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Asset library & media search</strong> — every generated and uploaded asset searchable by prompt, model, and metadata across all clients and campaigns.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer-device">
+      <div class="device-glow glow-indigo"></div>
+      <div class="imac-wrap">
+        <div class="imac-screen">
+          <div class="imac-screen-inner">
+            <img class="screen-image" src="images/ipo_client.png" alt="IPO Client View">
+          </div>
+        </div>
+        <div class="imac-stand-neck"></div>
+        <div class="imac-stand-base"></div>
+      </div>
+      <div class="device-badge" style="right:auto;left:-16px;">
+        <div class="badge-dot"></div>
+        <div class="badge-text">8 clients · 23 active projects</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── IPO FEATURE STRIP ── -->
+  <div class="feature-strip-wrap">
+    <div class="feature-strip-header">
+      <span class="feature-strip-label">Explore the platform</span>
+      <span class="feature-strip-hint">Click any feature to expand</span>
+    </div>
+
+    <div class="feature-strip">
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/ipo_client.png"
+           data-title="Client & project management"
+           data-desc="Full client hierarchy from parent brand down to individual campaign. Each client record holds all projects, asset search, users, and history in one place. Status tracking, scope summaries, and CIP integration mean the production team and client are always looking at the same source of truth — no email threads, no missed updates.">
+        <div class="fcard-thumb"><img src="images/ipo_client.png" alt="Client management"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Client management</div>
+          <div class="fcard-sub">Hierarchy · Projects · Asset search</div>
+        </div>
+      </div>
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/ipo_campaign.png"
+           data-title="Campaign task board & delivery calendar"
+           data-desc="Every campaign broken into tasks with assignees, priority, status, type, and due dates. Tasks toggle between client-visible and internal. A live delivery calendar maps every deliverable milestone so nothing slips — the team sees exactly what's due today, this week, and this month across all active campaigns simultaneously.">
+        <div class="fcard-thumb"><img src="images/ipo_campaign.png" alt="Campaign tasks"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Campaign tasks & calendar</div>
+          <div class="fcard-sub">Task tracking · Delivery schedule</div>
+        </div>
+      </div>
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/ipo_deliverable.png"
+           data-title="Deliverable review & asset management"
+           data-desc="Each deliverable has its own workspace: assignee, status, priority, client visibility toggle, and key dates (requested, V1 review, final due). The Assets tab shows all files grouped by review state — Pending Review, Needs Changes, Approved. Production steps, prompts, timeline, chat, and metadata all live in dedicated tabs. Clients review and approve directly; production responds in the same interface.">
+        <div class="fcard-thumb"><img src="images/ipo_deliverable.png" alt="Deliverable review"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Deliverable workspace</div>
+          <div class="fcard-sub">Assets · Review · Steps · Chat</div>
+        </div>
+      </div>
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/ipo_user_profile.png"
+           data-title="User performance analytics"
+           data-desc="Per-user production intelligence: total jobs, credits spent, success rate, average processing time, generation activity over 30 days, model usage breakdown, and daily cost trends. Managers can see exactly how each creative engineer is performing, which models they're using most, and where credits are going — in real time.">
+        <div class="fcard-thumb"><img src="images/ipo_user_profile.png" alt="User analytics"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">User analytics</div>
+          <div class="fcard-sub">Jobs · Credits · Success rate · Models</div>
+        </div>
+      </div>
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/ipo_users.png"
+           data-title="Team & credit management"
+           data-desc="Full roster management for all platform users — application assignment, credit balances, storage usage, status, and join date in one table. Credits are editable per user so production managers can allocate compute budget to the right people for the right jobs without touching the underlying infrastructure.">
+        <div class="fcard-thumb"><img src="images/ipo_users.png" alt="Team management"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Team management</div>
+          <div class="fcard-sub">Users · Credits · Roles · Status</div>
+        </div>
+      </div>
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/ipo_costs.png"
+           data-title="Cost & usage intelligence"
+           data-desc="Full cost analytics across the production operation — total credits consumed, dollar spend, jobs completed, and cost per user per month. Cost-over-time charts, model-by-model spend breakdown, and top-user rankings give operations leads the visibility to optimize production efficiency and keep client engagements on budget.">
+        <div class="fcard-thumb"><img src="images/ipo_costs.png" alt="Cost analytics"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Cost analytics</div>
+          <div class="fcard-sub">Credits · Spend · Model breakdown</div>
+        </div>
+      </div>
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/ipo_media.png"
+           data-title="Media search & asset library"
+           data-desc="Every generated and uploaded asset across all clients and campaigns is searchable by prompt, model, file type, and metadata. 53,000+ assets indexed and filterable in real time. Click any asset to see its full generation prompt, model used, and output details — making it easy to re-run, remix, or repurpose any asset in the library.">
+        <div class="fcard-thumb"><img src="images/ipo_media.png" alt="Media search"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Media search</div>
+          <div class="fcard-sub">53K+ assets · Prompt search · Models</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════
+     LAYER 3 — GP
+     ══════════════════════════════════ -->
+<section class="layer-section" id="gp">
+  <div class="layer-inner">
+
+    <div class="layer-copy">
+      <div class="layer-eyebrow">
+        <span class="eyebrow-num">Layer 03</span>
+        <span class="eyebrow-tag">Generative Layer</span>
+      </div>
+      <h2 class="layer-name">Generative<br><strong>Platform</strong></h2>
+      <div class="layer-platform-label">GP — The generative engineering suite</div>
+      <p class="layer-tagline">Where models are trained, workflows are built, agents are deployed, and assets are generated.</p>
+      <p class="layer-body">The GP is Kartel's creative production environment — a real-time multiplayer canvas where creative engineers, model trainers, and agentic agents operate together. Custom workflows are built to your brand specifications. Models are fine-tuned on your data. Agents run continuously, generating, versioning, and delivering assets at a pace no human team can match alone.</p>
+      <div class="layer-features">
+        <div class="feature-row">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Real-time multiplayer canvas</strong> — creative engineers and agents work in parallel on the same production environment, with full visibility into every output.</div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Custom model training</strong> — models fine-tuned on your brand's visual identity, tone, and performance data so outputs are genuinely brand-native.</div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Agentic production</strong> — agents execute generation, versioning, format adaptation, and channel delivery autonomously, 24 hours a day.</div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Workflow architecture</strong> — production logic built specifically for your brand — not generic templates, but engineered pipelines that match your creative process.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer-device">
+      <div class="device-glow glow-blue"></div>
+      <div class="imac-wrap">
+        <div class="imac-screen">
+          <div class="imac-screen-inner">
+            <img class="screen-image" src="images/gp_canvas.png" alt="GP Canvas">
+          </div>
+        </div>
+        <div class="imac-stand-neck"></div>
+        <div class="imac-stand-base"></div>
+      </div>
+      <div class="device-badge">
+        <div class="badge-dot"></div>
+        <div class="badge-text">Agents active · 47 assets in generation</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── GP FEATURE STRIP ── -->
+  <div class="feature-strip-wrap">
+    <div class="feature-strip-header">
+      <span class="feature-strip-label">Explore the platform</span>
+      <span class="feature-strip-hint">Click any feature to expand</span>
+    </div>
+
+    <div class="feature-strip">
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/gp_canvas.png"
+           data-title="Multiplayer generative canvas"
+           data-desc="Creative engineers and agents work in parallel on a shared visual workspace. Drag, arrange, and iterate on generated assets in real time. Every object — image, video, audio, or agent output — lives on one infinite canvas with full project history and version control.">
+        <div class="fcard-thumb"><img src="images/gp_canvas.png" alt="Canvas"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Canvas</div>
+          <div class="fcard-sub">Multiplayer generative workspace</div>
+        </div>
+      </div>
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/gp_video.png"
+           data-title="AI video generation"
+           data-desc="Image-to-video, text-to-video, first/last frame, and video-to-video generation powered by leading models including Kling Q3 Pro. Generate multiple variants simultaneously. Remix, copy, and iterate — all with full parameter control and model selection directly in the interface.">
+        <div class="fcard-thumb"><img src="images/gp_video.png" alt="Video generation"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Video generation</div>
+          <div class="fcard-sub">Multi-model AI video creation</div>
+        </div>
+      </div>
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/gp_nodes.png"
+           data-title="Visual workflow builder"
+           data-desc="Build custom production pipelines with a node-based editor. Chain image processing, generation, captioning, slicing, and output nodes into repeatable brand workflows. Save, import, and run automated pipelines that process entire asset libraries without manual intervention.">
+        <div class="fcard-thumb"><img src="images/gp_nodes.png" alt="Node editor"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Workflow builder</div>
+          <div class="fcard-sub">Node-based pipeline engineering</div>
+        </div>
+      </div>
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/gp_editor.png"
+           data-title="Video editor & timeline"
+           data-desc="Multi-track timeline editor for assembling, cutting, and sequencing generated video assets into final deliverables. Layer tracks, control timing, add effects, and export directly to channel-specific formats — all without leaving the platform.">
+        <div class="fcard-thumb"><img src="images/gp_editor.png" alt="Video editor"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Video editor</div>
+          <div class="fcard-sub">Multi-track timeline & assembly</div>
+        </div>
+      </div>
+
+      <div class="fcard" onclick="openFeature(this)" data-img="images/gp_audio.png"
+           data-title="AI voice & audio synthesis"
+           data-desc="Zero-shot voice cloning and speech synthesis with natural language quality. Generate narration, voiceovers, and character audio using models including F5-TTS, MiniMax, and Chatterbox HD. Reference audio cloning means brand voice stays consistent across every asset.">
+        <div class="fcard-thumb"><img src="images/gp_audio.png" alt="Audio synthesis"></div>
+        <div class="fcard-info">
+          <div class="fcard-title">Audio synthesis</div>
+          <div class="fcard-sub">Voice cloning & speech generation</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ── FEATURE MODAL ── -->
+<div class="fmodal-overlay" id="fmodal" onclick="closeFeature(event)">
+  <div class="fmodal">
+    <button class="fmodal-close" onclick="closeFeature()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="fmodal-inner">
+      <div class="fmodal-screen">
+        <div class="fmodal-imac">
+          <div class="fmodal-imac-screen">
+            <img id="fmodal-img" src="" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top left;display:block;">
+          </div>
+          <div class="fmodal-neck"></div>
+          <div class="fmodal-base"></div>
+        </div>
+      </div>
+      <div class="fmodal-copy">
+        <div class="fmodal-eyebrow">GP — Generative Platform</div>
+        <h3 class="fmodal-title" id="fmodal-title"></h3>
+        <p class="fmodal-desc" id="fmodal-desc"></p>
+        <div class="fmodal-tag-row" id="fmodal-tags"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-strip" id="contact">
+  <h2 class="strip-headline">See the platform in action.<br><strong>Start with one project.</strong></h2>
+  <p class="strip-sub">No full commitment required. Start where your supply chain hurts most and scale from there.</p>
+  <div class="strip-actions">
+    <a href="#" class="btn-white">
+      Request a demo
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <a href="index.html" class="btn-outline">Back to overview</a>
+  </div>
+</section>
+
+<script>
+const featureMeta = {
+  'images/gp_canvas.png': { platform: 'GP — Generative Platform',             tags: ['Canvas','Asset management','Multiplayer','Real-time','Agents'] },
+  'images/gp_video.png': { platform: 'GP — Generative Platform',             tags: ['Image to Video','Text to Video','Kling Q3 Pro','Multi-variant','Remix'] },
+  'images/gp_nodes.png': { platform: 'GP — Generative Platform',             tags: ['Workflow builder','Node editor','Pipeline automation','Batch runs'] },
+  'images/gp_editor.png': { platform: 'GP — Generative Platform',             tags: ['Multi-track','Video assembly','Timeline','Export'] },
+  'images/gp_audio.png': { platform: 'GP — Generative Platform',             tags: ['Voice cloning','Speech synthesis','F5-TTS','MiniMax','Chatterbox HD'] },
+  'images/ipo_client.png': { platform: 'IPO — Internal Production Orchestrator', tags: ['Client hierarchy','Project tracking','CIP integration','Asset search'] },
+  'images/ipo_campaign.png': { platform: 'IPO — Internal Production Orchestrator', tags: ['Task board','Delivery calendar','Assignees','Status tracking'] },
+  'images/ipo_deliverable.png': { platform: 'IPO — Internal Production Orchestrator', tags: ['Asset review','Production steps','Brief','Prompts','Timeline','Chat'] },
+  'images/ipo_user_profile.png': { platform: 'IPO — Internal Production Orchestrator', tags: ['Job analytics','Credit tracking','Success rate','Model usage'] },
+  'images/ipo_users.png': { platform: 'IPO — Internal Production Orchestrator', tags: ['Team roster','Credit management','Role assignment','Status'] },
+  'images/ipo_costs.png': { platform: 'IPO — Internal Production Orchestrator', tags: ['Cost analytics','Credit spend','Model breakdown','Per-user costs'] },
+  'images/ipo_media.png': { platform: 'IPO — Internal Production Orchestrator', tags: ['53K+ assets','Prompt search','Model filter','Metadata'] },
+  'images/cip_dashboard.png': { platform: 'CIP — Creative Intelligence Platform',   tags: ['Dashboard','Projects','Deliverables','Delivery calendar'] },
+  'images/cip_project.png': { platform: 'CIP — Creative Intelligence Platform',   tags: ['Task tracking','Live chat','Delivery calendar','Platform targeting'] },
+  'images/cip_deliverables.png': { platform: 'CIP — Creative Intelligence Platform',   tags: ['Cross-project view','Status tracking','Platform','Asset type'] },
+  'images/cip_brief.png': { platform: 'CIP — Creative Intelligence Platform',   tags: ['Brief editor','Asset specs','Dimensions','Duration','Timeline','Chat'] },
+  'images/cip_review.png': { platform: 'CIP — Creative Intelligence Platform',   tags: ['Pending review','Needs changes','Approved','Asset delivery'] },
+};
+
+function openFeature(card) {
+  document.querySelectorAll('.fcard').forEach(c => c.classList.remove('active'));
+  card.classList.add('active');
+  const img   = card.dataset.img;
+  const title = card.dataset.title;
+  const desc  = card.dataset.desc;
+  const meta  = featureMeta[img] || { platform: 'Kartel Platform', tags: [] };
+  document.getElementById('fmodal-img').src = img;
+  document.getElementById('fmodal-title').textContent   = title;
+  document.getElementById('fmodal-desc').textContent    = desc;
+  document.getElementById('fmodal-eyebrow').textContent = meta.platform;
+  const tagRow = document.getElementById('fmodal-tags');
+  tagRow.innerHTML = meta.tags.map(t => `<span class="fmodal-tag">${t}</span>`).join('');
+  document.getElementById('fmodal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeFeature(e) {
+  if (e && e.target !== document.getElementById('fmodal') && !e.target.closest('.fmodal-close')) return;
+  document.getElementById('fmodal').classList.remove('open');
+  document.querySelectorAll('.fcard').forEach(c => c.classList.remove('active'));
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFeature({}); });
+</script>
+</body>
+</html>

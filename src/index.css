@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Colors ─── */
+  --color-navy: #0F1D3A;
+  --color-navy-deep: #0A1525;
+  --color-blue: #1E4DB7;
+  --color-blue-mid: #2C5FD4;
+  --color-blue-pale: #E8EFF9;
+  --color-blue-dim: #C4D4F0;
+  --color-offwhite: #F5F6FA;
+  --color-border-light: #E4E8F2;
+  --color-border-dark: #1E2D4A;
+  --color-dim: #8A96B0;
+  --color-muted: #C2C9D8;
+  --color-red: #E05555;
+
+  /* ─── Fonts ─── */
+  --font-sans: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  /* ─── Animations ─── */
+  --animate-fade-up: fade-up 0.5s ease forwards;
+  --animate-marquee: marquee 35s linear infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ─── Base resets ─── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
